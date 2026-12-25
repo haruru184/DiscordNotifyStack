@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Discord通知スタック はじめにお読みください</title>
+<style>
+body{font:16px/1.8 "Yu Gothic UI","Meiryo UI",sans-serif;color:#23242a;background:#fff;max-width:760px;margin:0 auto;padding:32px 20px 64px}
+h1{font-size:28px;line-height:1.4;margin:0}h2{font-size:21px;margin:48px 0 12px;padding-bottom:6px;border-bottom:2px solid #5865f2}
+h3{font-size:19px;margin:0;flex:1}
+nav{display:grid;gap:6px;margin:16px 0 24px}nav a{display:flex;align-items:center;gap:10px;text-decoration:none;color:#23242a;padding:4px 0}nav b,.n{flex:none;display:inline-flex;align-items:center;justify-content:center;background:#5865f2;color:#fff;border-radius:50%;font-weight:700}nav b{width:26px;height:26px;font-size:14px}nav a:hover{text-decoration:underline}
+.step{border:1px solid #d5d7e6;border-radius:12px;padding:20px 24px;margin:20px 0}.h{display:flex;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}.n{width:36px;height:36px;font-size:18px}
+.t{font-size:13px;background:#5865f2;color:#fff;border-radius:20px;padding:2px 12px}.t.o{background:#eeeff4;color:#444}
+details{border:1px solid #d5d7e6;border-radius:12px;padding:0 20px;margin:12px 0}summary{cursor:pointer;font-weight:700;font-size:17px;padding:14px 0}details[open]{padding-bottom:14px}.f{color:#666;font-size:14px;margin-top:32px}ol,ul{padding-left:1.6em}li{margin:10px 0}a{color:#3b46c4}
+.top{display:flex;gap:16px;align-items:center}.top img{width:56px;height:56px}
+.note{background:#f1f2ff;border-radius:8px;padding:12px 16px;margin:16px 0}.warn{background:#fff1f0;border-radius:8px;padding:12px 16px;margin:16px 0}
+code{background:#eeeff4;border-radius:4px;padding:2px 6px;font:15px Consolas,monospace;user-select:all}
+table{border-collapse:collapse;width:100%;margin:12px 0}th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid #d9dae3}th{background:#f6f6fa}
+.go{display:inline-block;background:#5865f2;color:#fff;text-decoration:none;border-radius:6px;padding:6px 16px;margin:4px 0}
+.s img{width:24px;height:24px;vertical-align:middle}
+</style></head><body>
+<div class="top"><img src="data:image/png;base64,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" alt=""><h1>Discord通知スタック</h1></div>
+<p>Discordのメンションやダイレクトメッセージの通知を、<b>自分で消すまで画面の右下に積んでおく</b>Windows用のツールです。クリックすると、そのメッセージに飛べます。</p>
+<p>必要なもの：Windows 10 / 11 と、<a href="https://discord.com/download">Discordのデスクトップアプリ</a>（ブラウザ版では自動リンクが使えません）。無料で使えます。</p>
+
+<h2>最初にやる設定</h2>
+<p>上から順に進めます。<b>1〜3だけでも使えます。</b><br>4をすると、クリックでメッセージに飛べるようになります。</p>
+
+<nav><a href="#s1"><b>1</b>zipを展開して起動する</a><a href="#s2"><b>2</b>Discordの通知設定を確認する</a><a href="#s3"><b>3</b>テスト表示で確かめる</a><a href="#s4"><b>4</b>自動リンクを設定する</a><a href="#s5"><b>5</b>PCと一緒に起動する</a></nav>
+<section class="step" id="s1"><div class="h"><span class="n">1</span><h3>zipを展開して起動する</h3><span class="t">必須</span></div>
+<ol>
+<li>zipを右クリック →「プロパティ」。<br>下に「許可する」があればチェックして「OK」。</li>
+<li>zipを右クリック →「すべて展開」。<br>あとで動かさない場所（ドキュメントなど）に置きます。</li>
+<li><code>Start_DiscordNotifyStack.bat</code> をダブルクリック。</li>
+</ol>
+<p class="s"><b>確認：</b>時計の近くに <img src="data:image/png;base64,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" alt="吹き出しにベルのアイコン"> が出れば起動しています。見当たらないときは「^」の中にあります。タスクバーへドラッグしておくと、いつも見えます。</p>
+</section>
+<section class="step" id="s2"><div class="h"><span class="n">2</span><h3>Discordの通知設定を確認する</h3><span class="t">必須</span></div>
+<ol>
+<li>Discordの左下の歯車 →「通知」で、「デスクトップ通知を有効にする」をオンにします。</li>
+<li>メンションを受け取りたいサーバーのアイコンを右クリック →「通知設定」で、<b>「@mentionsのみ」</b>を選びます。</li>
+<li>同じ画面の「すべてのロール@mentionsを非表示にする」はオフにします。オンだと、グループへのメンションが届きません。</li>
+</ol>
+<div class="warn"><b>「通知しない」になっているサーバーのメンションは、積まれません。</b>このツールは、Discordが出した通知を拾う仕組みのためです。</div>
+<p><a href="https://support.discord.com/hc/en-us/articles/215253258">Discord公式：通知設定の説明（英語）</a></p>
+</section>
+<section class="step" id="s3"><div class="h"><span class="n">3</span><h3>テスト表示で確かめる</h3><span class="t">必須</span></div>
+<p>アイコンを右クリック →「テスト表示」を押します。カードが出て「トトン」と音が鳴れば成功です。</p>
+</section>
+<section class="step" id="s4"><div class="h"><span class="n">4</span><h3>自動リンクを設定する</h3><span class="t o">おすすめ・最初の1回だけ</span></div>
+<p>自分専用のDiscordアプリを作って、ツールにつなぎます。無料で、支払い情報は不要です。</p><p><b>A. 開発者ページでアプリを作る</b></p>
+<ol>
+<li><a class="go" href="https://discord.com/developers/applications">Discordの開発者ページを開く</a><br>いつものDiscordアカウントでログインします。</li>
+<li>「New Application」（または「作成」）を押し、名前を付けて作ります。名前は自由です（例：通知スタック）。</li>
+<li>左のメニューから「OAuth2」を開きます。</li>
+<li>「リダイレクト（Redirects）」に次のURLを追加し、<b>画面下の保存ボタンを押します</b>。最後に <code>/</code> は付けません。<br><code>http://127.0.0.1</code></li>
+</ol>
+<p><b>B. ツールにつなぐ</b></p>
+<ol>
+<li>ツールのアイコンを右クリック →「自動リンクの設定...」を開きます。</li>
+<li>開発者ページの「クライアントID」をコピーして、ツールに貼ります。</li>
+<li>開発者ページの「秘密をリセット（Reset Secret）」を押し、出てきた「クライアントシークレット」をコピーして、ツールに貼ります。</li>
+<li>「接続」を押し、Discordに出る許可画面で許可します。</li>
+</ol>
+<p><b>確認：</b>アイコンにマウスを乗せて「接続中」と出れば完了です。</p>
+<div class="warn"><b>クライアントシークレットはパスワードと同じです。</b>ほかの人に送ったり、画面共有に映したりしないでください。設定が終わったら、開発者ページは閉じておきます。<br>アプリは<b>1人ずつ自分で作ってください</b>。ほかの人のIDとシークレットは使い回さないでください。</div>
+</section>
+<section class="step" id="s5"><div class="h"><span class="n">5</span><h3>PCと一緒に起動する</h3><span class="t o">おすすめ</span></div>
+<ol>
+<li>キーボードの Windowsキー + R を押し、<code>shell:startup</code> と入力して「OK」を押します。</li>
+<li>開いたフォルダーに、<code>Start_DiscordNotifyStack.bat</code> の<b>ショートカット</b>を入れます。bat本体を移すと動かなくなります。</li>
+</ol>
+</section>
+<h2>使い方</h2>
+<table>
+<tr><th>したいこと</th><th>操作</th></tr>
+<tr><td>メッセージに飛ぶ</td><td>カードをクリック（「確認済み」になります）</td></tr>
+<tr><td>未確認に戻す</td><td>カードの「✓ 確認済み」をクリック</td></tr>
+<tr><td>カードを消す</td><td>「×」。まとめて消すなら「確認済みを消す」</td></tr>
+<tr><td>位置を変える</td><td>「固定中」を押して「移動可」にし、青い帯をドラッグ。もう一度押すと固定</td></tr>
+<tr><td>小さくする</td><td>「たたむ」</td></tr>
+<tr><td>音を止める</td><td>「音オン」を押して「音オフ」にする</td></tr>
+<tr><td>音を変える</td><td>アイコンを右クリック →「通知音」。自分のwavファイルも選べます</td></tr>
+<tr><td>表示 / 非表示</td><td>アイコンを左クリック</td></tr>
+<tr><td>終了する</td><td>アイコンを右クリック →「終了」</td></tr>
+</table>
+<p class="s">未確認があると、アイコンが <img src="data:image/png;base64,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" alt="赤い丸が付いたアイコン"> に変わります。</p>
+
+<h2>困ったとき・くわしい説明</h2><p>押すと開きます。</p><details><summary>うまくいかないとき</summary>
+<table>
+<tr><th>症状</th><th>確認すること</th></tr>
+<tr><td>batを開いても起動しない</td><td>黒い画面のメッセージを確認します。「デジタル署名されていません」と出たら、<code>DiscordNotifyStack.ps1</code> を右クリック →「プロパティ」→「許可する」にチェックします。会社のPCで実行が制限されている場合は、管理者に相談してください。</td></tr>
+<tr><td>「通知を読む許可がありません」と出る</td><td>Windowsの「設定」→「プライバシーとセキュリティ」→「通知」で、アプリによる通知へのアクセスを許可します。</td></tr>
+<tr><td>メンションが積まれない</td><td>そのサーバーやチャンネルが「通知しない」やミュートになっていないか確認します（手順2）。Discordで開いているチャンネルの通知は、出ないことがあります。</td></tr>
+<tr><td>Missing "redirect_uri" と出る</td><td>リダイレクトが保存されていません。手順4のAをやり直し、ツールを起動し直します。</td></tr>
+<tr><td>認証に失敗したと出る</td><td>クライアントシークレットをリセットして、貼り直します。</td></tr>
+<tr><td>クリックしてもDiscordが開くだけ</td><td>自動リンクが未設定か、設定前に届いた通知です。アイコンにマウスを乗せて「接続中」か確認します。</td></tr>
+<tr><td>Windowsのバナーが出ない</td><td>Windowsの「応答不可」がオンになっていないか確認します。</td></tr>
+</table>
+
+</details><details><summary>保存されるデータ</summary>
+<ul>
+<li>カードの内容（名前と本文）、クライアントシークレットなどの認証情報は、暗号化してこのPCの中に保存します。消したカードは、保存分も消えます。</li>
+<li>位置や音の設定、通知が来たチャンネル名やDM相手の名前とリンク先は、暗号化せずに保存します。</li>
+<li>外部と通信するのは、自動リンクの認証でDiscordにつなぐときだけです。通知の内容はどこにも送りません。</li>
+<li>保存先は <code>%LOCALAPPDATA%\DiscordNotifyStack</code> です。ツールのフォルダーには入らないので、配布用のフォルダーを渡しても自分の設定は渡りません。</li>
+</ul>
+
+</details><details><summary>やめるとき</summary>
+<ol>
+<li>アイコンを右クリック →「終了」を選びます。</li>
+<li>ツールのフォルダーと、スタートアップに入れたショートカットを削除します。</li>
+<li><code>%LOCALAPPDATA%\DiscordNotifyStack</code> をエクスプローラーのアドレス欄に貼って開き、フォルダーごと削除します。</li>
+<li><a href="https://discord.com/developers/applications">開発者ページ</a>で、作ったアプリを削除します。</li>
+</ol>
+</details><p class="f">このツールは個人が作った非公式のもので、Discord社とは関係ありません。</p>
+</body></html>
